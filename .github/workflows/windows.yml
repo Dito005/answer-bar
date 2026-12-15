@@ -1,0 +1,26 @@
+name: Windows
+on:
+  push:
+    paths: ['Windows/**', 'Chrome/**', 'Practice/**', 'Sources/ClipIndex.swift', 'extension-public.pem', '.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build Windows x64
+        run: dotnet publish Windows -c Release -o dist
+      - name: Test without account credentials
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath ./dist/AnswerBar.exe -ArgumentList '--test' -PassThru -Wait
+          Get-Content checks.txt
+          if ($p.ExitCode -ne 0) { exit 1 }

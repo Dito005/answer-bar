@@ -25,3 +25,7 @@ secrets/
 credentials*
 last*.txt
 !/extension-public.pem
+Windows/bin/
+Windows/obj/
+*.user
+*.pdb
