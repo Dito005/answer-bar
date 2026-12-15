@@ -1,8 +1,12 @@
 # Answer Bar
 
-A macOS menu bar study tool with a Chrome extension for audio questions and a local 30-question practice quiz.
+A macOS menu bar and Windows system tray study tool with a Chrome extension for audio questions and a local 30-question practice quiz.
 
-## Build
+## Windows x64
+
+[Download the Windows ZIP](https://github.com/Dito005/answer-bar/releases/latest) and follow the [setup and keyboard guide](Windows/README.md).
+
+## macOS build
 
 Use an Apple silicon Mac with macOS 26, Xcode 26 command line tools, Python 3 and Chrome 116 or later. Run these commands from the repository root.
 

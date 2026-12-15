@@ -24,3 +24,16 @@ jobs:
           $p = Start-Process -FilePath ./dist/AnswerBar.exe -ArgumentList '--test' -PassThru -Wait
           Get-Content checks.txt
           if ($p.ExitCode -ne 0) { exit 1 }
+      - name: Package only the tested app and setup files
+        shell: pwsh
+        run: |
+          Copy-Item Windows/Install.cmd dist/
+          Copy-Item Windows/README.md dist/README.txt
+          Compress-Archive -Path dist/AnswerBar.exe,dist/Install.cmd,dist/README.txt -DestinationPath Answer-Bar-Windows-x64.zip
+          Get-FileHash Answer-Bar-Windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: Answer-Bar-Windows-x64.zip
+          compression-level: 0
+          retention-days: 7
