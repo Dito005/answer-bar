@@ -1,0 +1,189 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biology Lab · Mock Test 03</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#212c38;font:16px/1.45 -apple-system,Arial,sans-serif}header{background:#6c1536;color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{font-size:19px}small{font-size:14px}main{max-width:1010px;margin:26px auto;padding:0 22px}nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}progress{accent-color:#007d79;width:40%}article{background:white;border:1px solid #d9dee4;border-radius:8px;margin:16px 0;padding:24px}h1{font-size:21px;margin:0 0 20px;font-weight:600}.grid{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:28px}svg{width:100%;background:#f1f7f7;border-radius:7px;color:#184647;fill:currentColor;font:16px -apple-system,Arial,sans-serif}label{display:flex;padding:12px;gap:10px;align-items:center;border:1px solid #dce2e7;border-radius:5px;cursor:pointer}label+label{margin-top:9px}label:hover,label:has(:checked){background:#eef7fd;border-color:#16749e}input{width:17px;height:17px;accent-color:#065f8d}button{cursor:pointer;background:#006b9c;color:white;border:none;border-radius:5px;font:600 15px -apple-system,Arial;padding:12px 18px}button:first-child{background:#e4e8ec;color:#253c51}button:disabled{opacity:.45;cursor:default}#feedback:not(:empty){margin-top:16px;background:#eff6f5;padding:14px;border-left:4px solid #007d79}#section{color:#6c1536;font-weight:600}#review{margin-top:22px}li{margin-bottom:16px}#review button{padding:6px 10px;margin-right:10px}p{color:#526373} @media(max-width:720px){.grid{grid-template-columns:1fr;gap:10px}svg{max-height:200px}header{flex-wrap:wrap}main{margin:14px auto;padding:0 12px}article{padding:15px}label{padding:8px}button{padding:11px}h1{font-size:18px}}
+main{margin:14px auto}header{padding:10px 5%}.policy{background:#fff3d8;border-bottom:1px solid #e1c886;color:#583900;text-align:center;padding:9px 18px;font-size:14px}.rule{display:flex;align-items:center;justify-content:space-between;color:#741736;font-weight:600;font-size:13px;margin-bottom:10px}.rule span{background:#fcebf0;border:1px solid #ebbfce;padding:3px 9px;border-radius:4px}.honor{font-size:14px;color:#5e3945;border-top:1px solid #dac8cf;padding:10px 0;margin:14px 0}article{padding:16px 22px;margin:10px 0}svg{max-height:280px}h1{margin-bottom:12px}label{padding:9px} @media(max-width:720px){.policy{text-align:left}article{padding:12px}svg{max-height:175px}.rule{font-size:12px}main{padding:0 10px}}  @media(max-width:720px){.rule{flex-wrap:wrap}}#options input[type=text]{width:100%;height:auto;font:inherit;padding:13px;border:1px solid #8398a5;border-radius:5px;margin-top:8px}#options label[for=written]{border:none;background:none;padding:0;cursor:text;font-weight:600}footer{flex-wrap:wrap}#reveal,#copyKey{background:#12665e;color:white}#copyKey{margin-left:10px;padding:7px 12px}select,#options input[type=number]{background:#fff;color:#24374a;font:inherit;border:1px solid #8398a5;padding:10px;border-radius:5px;min-width:0;max-width:100%}#jump{display:block;width:100%;margin:14px 0 0;font-weight:600;color:#125a75}#options .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);background:#f6f9fa;cursor:default;font-weight:500}#options .pair input{width:100%;height:auto;margin:0}#feedback{white-space:pre-line}nav{gap:6px}progress{width:30%}@media(max-width:640px){#options .pair{grid-template-columns:1fr;gap:5px}nav{font-size:14px}progress{width:21%}footer button{flex:auto}} #options.match{display:grid;grid-template-columns:1.25fr 1fr;gap:8px 20px}#options.match .pair{grid-template-columns:1fr 84px;margin:0;padding:7px 12px}.match select{padding:6px}.bank{grid-column:2;grid-row:1/5;display:grid;align-content:center;gap:12px;background:#edf6f4;color:#164a48;padding:16px;border-radius:7px}.bank div{display:flex;align-items:baseline;gap:12px}.bank b{color:#00615a}.match .pair:has(select:focus){border-color:#17847b}.match .pair.good{background:#def4e8}.match .pair.bad{background:#ffebea}@media(max-width:700px){#options.match{grid-template-columns:1fr}.bank{grid-column:1;grid-row:1;gap:6px;padding:10px}.match select{width:80px}}</style>
+<header><strong>Biology Lab · Mock Test 03</strong></header>
+<aside class="policy"><b>Guided practice</b> · Ungraded · Open book · AI feedback and screenshots allowed</aside>
+<main><nav><span id="section"></span><progress></progress><span id="count"></span></nav><select id="jump" aria-label="Jump to question"></select>
+<article class="question"><h1 tabindex="-1"></h1><div class="grid"><div id="figure"></div><div id="options"></div></div><div id="feedback" role="status"></div></article>
+<footer><button id="prev">Previous</button><button id="check">Check answer</button><button id="reveal">Show answer</button><button id="next">Next question</button></footer><div class="honor">Show answer uses this quiz’s built-in key. It leaves your response unchanged.</div><div id="review"></div></main>
+<script>
+const el=id=>document.getElementById(id),letters='ABCD'
+const txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+s+'</text>'
+const path=(d,c='#316369',w=2)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'
+const dot=(x,y,r=5,c='#087e79')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const arrow=d=>'<path d="'+d+'" stroke="#233e53" stroke-width="2" fill="none" marker-end="url(#arr)"/>'
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="6"/>'
+const graph=(x,y)=>path('M65 36V211H388')+txt(225,245,x)+'<text transform="translate(29 126) rotate(-90)" text-anchor="middle">'+y+'</text>'
+const cell='<ellipse cx="203" cy="132" rx="172" ry="101" fill="#c8ece5" stroke="#15756e" stroke-width="4"/>'+dot(134,128,55,'#9c91ca')+dot(124,124,23,'#625592')+'<ellipse cx="277" cy="154" rx="57" ry="30" fill="#ffd7ae" stroke="#a94c23" stroke-width="3"/>'+path('M232 155Q239 117 249 155T267 155T285 155T303 155T320 155','#a94c23',3)+arrow('M302 78L281 121')+txt(304,68,'X')+arrow('M91 41L113 77')+txt(84,32,'Y')+path('M228 66Q265 82 226 94M217 60Q250 80 216 99','#2d8982',5)
+const osm=rect(27,60,346,142,'#d2eaf2')+path('M200 43V214','#944563',5)+txt(108,39,'Side A')+txt(292,39,'Side B')+Array.from({length:15},(_,i)=>dot(i<3?77+i*32:235+(i%4)*34,92+Math.floor(i/4)*25)).join('')+txt(200,239,'Dots represent dissolved solute')
+const enzyme=graph('Temperature (°C)','Reaction rate')+path('M65 206 C132 196 183 47 225 47 S265 198 350 207','#07847a',5)+path('M225 48V211','#965471',1)+txt(225,33,'Peak')+txt(94,230,'10')+txt(225,230,'37')+txt(338,230,'60')
+const genetics=rect(117,63,200,160,'#d4ebe4')+path('M217 63V223M117 143H317')+txt(164,47,'B')+txt(261,47,'b')+txt(92,110,'B')+txt(92,192,'b')+txt(166,110,'BB')+txt(264,110,'Bb')+txt(166,192,'Bb')+txt(264,192,'?')
+const web=txt(70,138,'Grass')+txt(195,58,'Rabbit')+txt(195,219,'Mouse')+txt(333,137,'Hawk')+arrow('M97 119L162 66')+arrow('M98 143L161 198')+arrow('M227 59L306 115')+arrow('M227 199L307 145')+txt(200,249,'Arrows show energy transfer')
+const tree=path('M32 131H84V42H308M84 131V186H156V112H308M156 186V220H229V167H308M229 220H308','#13766d',4)+['A','B','C','D'].map((v,i)=>txt(328,[48,118,173,226][i],v)).join('')+txt(54,114,'Root')
+const photo=graph('Light intensity','Oxygen production')+path('M66 210 Q112 63 222 62H376','#0c887b',5)+txt(302,48,'Plateau')+dot(105,133,5,'#803151')+txt(125,146,'P')
+const dna=rect(32,49,336,57,'#cce7df')+rect(32,153,336,57,'#eadce5') +txt(18,84,'5′')+txt(382,84,'3′')+txt(18,188,'3′')+txt(382,188,'5′')+[...'ATGCCA'].map((n,i)=>txt(70+i*52,84,n)+txt(70+i*52,188,'?')).join('')+path('M70 115V143M122 115V143M174 115V143M226 115V143M278 115V143M330 115V143')
+const q=[
+['Cell biology','Which structure carries out most ATP production in this animal cell during aerobic respiration?',cell,['Y, the nucleus','X, the mitochondrion','The cell membrane','The cytosol'],1,'The folded inner membrane of X contains the machinery for oxidative phosphorylation.'],
+['Osmosis','Only water can cross the central membrane. Both sides start at equal pressure and volume. Which way will water move overall?',osm,['From B to A','No net movement','From A to B','Only solute will move'],2,'Side B has a higher solute concentration. Water moves toward B.'],
+['Enzymes','What best explains the sharp fall in reaction rate above 37 °C?',enzyme,['Heat alters the enzyme’s active site','The substrate freezes','The enzyme makes more active sites','The enzyme becomes a carbohydrate'],0,'High temperatures can disrupt protein structure and change the active site.'],
+['Inheritance','In this cross, b is recessive. What is the probability that an offspring will express the recessive trait?',genetics,['0%','50%','75%','25%'],3,'Only the bottom-right square is bb. Each square is equally likely.'],
+['Ecology','If the mouse population declines, which organism loses a direct food source?',web,['Grass','Hawk','Rabbit','Both grass and rabbit'],1,'The arrow from mouse to hawk represents a feeding relationship.'],
+['Evolution','Which two species share the most recent common ancestor?',tree,['A and B','B and C','C and D','A and D'],2,'The final branch on the right separates C and D.'],
+['Photosynthesis','The plant is at point P. Which change would increase oxygen production according to this graph?',photo,['Increase light intensity','Reduce light intensity','Eliminate light','Keep all conditions constant'],0,'P is on the rising part of the curve, where light still limits photosynthesis.'],
+['DNA','Which sequence completes the lower DNA strand, read from left to right as shown?',dna,['ATGCCA','UACGGU','ACCGTA','TACGGT'],3,'The strands run in opposite directions. A pairs with T and G pairs with C.'],
+['Cell biology','Which process produces two genetically similar daughter cells while maintaining chromosome number?',null,['Meiosis I','Mitosis with cytokinesis','Fertilization','Crossing over'],1,'Mitosis separates sister chromatids. Cytokinesis divides the cell.'],
+['Physiology','Why does breathing rate typically rise during vigorous exercise?',null,['To prevent all ATP production','To stop blood flow to muscles','To remove extra carbon dioxide and supply oxygen','To reduce oxygen uptake'],2,'Working muscles use more oxygen and produce more carbon dioxide.'],
+['Quick questions','What is 7 + 5?',null,['10','11','12','13'],2,'Seven plus five equals twelve.'],
+['Quick questions','What is the capital of Canada?',null,['Toronto','Ottawa','Montreal','Vancouver'],1,'Ottawa is the federal capital.'],
+['Quick questions','Which planet is known as the Red Planet?',null,['Venus','Mars','Jupiter','Mercury'],1,'Iron oxides give Mars its reddish appearance.']]
+q.push(['Biology · Short answer','What is the name of the process by which plants use light energy to make sugars? Answer in one word.',null,null,'Photosynthesis','Plants use light energy to convert carbon dioxide and water into sugars, releasing oxygen.'])
+const bank=q.map(([topic,title,fig,opts,key,why])=>({topic,title,fig,opts,key,why,type:opts?'Multiple choice':'Short answer'}))
+function add(type,topic,title,opts,key,why,rows,fig){bank.push({type,topic,title,opts,key,why,rows,fig})}
+add('Matching','Cell biology','Match each organelle to its main function. Use each function once.',
+['Makes proteins','Sorts and packages proteins','Stores genetic material','Breaks down worn-out cell parts'],[2,0,3,1],
+'The nucleus holds DNA. Ribosomes build proteins, the Golgi apparatus sorts them, and lysosomes digest old cell parts.',
+['Nucleus','Ribosome','Lysosome','Golgi apparatus'])
+add('Select all','Cell structure','Which structures are normally present in both a leaf mesophyll cell and a human muscle cell? Select all that apply.',
+['Cell membrane','Cellulose cell wall','Mitochondria','Chloroplasts','Ribosomes'],[0,2,4],
+'Both cells need a membrane, ATP production and protein synthesis. Human muscle cells lack chloroplasts and cell walls.')
+add('Ordering','Cell division','Arrange the four main stages of mitosis from first to last.',
+['Anaphase','Telophase','Metaphase','Prophase'],[3,2,0,1],
+'Chromosomes condense, align in the middle, move apart, and then become enclosed by new nuclei.')
+add('Fill in the blanks','Genetics','Complete the pathway from DNA to protein.',['DNA is copied into RNA by…','Ribosomes use RNA to build proteins by…'],['transcription','translation'],
+'Transcription produces an RNA copy. Translation uses the codons in messenger RNA to assemble amino acids.')
+add('True or false','Osmosis','When water reaches dynamic equilibrium across a membrane, all water molecules stop moving across it.',['True','False'],1,
+'Water continues to move in both directions at equal rates, so there is no net movement.')
+add('Numeric','Microscopy','A cell measures 24 mm in an image at 600× magnification. What is its actual length in micrometres?',null,'40',
+'Divide 24 mm by 600 to obtain 0.04 mm. Multiplying by 1,000 gives 40 µm.','µm')
+add('Matching','Human physiology','Match each structure with the process it supports.',
+['Blood filtration','Gas exchange','Nutrient absorption','Pumping blood to the body'],[1,2,0,3],
+'Alveoli exchange gases, villi absorb nutrients, glomeruli filter blood, and the left ventricle pumps blood into the aorta.',
+['Alveolus','Intestinal villus','Glomerulus','Left ventricle'])
+add('Classification','Ecology','Classify each organism by its role in this ecosystem. You may reuse categories.',
+['Producer','Consumer','Decomposer'],[0,1,2,1,0],
+'Plants and algae make sugars using light. The rabbit and hawk eat other organisms. The fungus breaks down dead wood.',
+['Grass','Rabbit','Wood-decaying fungus','Hawk','Green alga'])
+add('Diagram labels','Cell biology','Identify X and Y in this animal cell.',['Nucleus','Golgi apparatus','Mitochondrion','Cell membrane'],[2,0],
+'X has a folded inner membrane. Y is the large purple structure containing the nucleolus.',['Structure X','Structure Y'],cell)
+add('Ordering','Circulation','Trace blood flow from the right ventricle toward the left side of the heart. Start immediately after the blood leaves the ventricle.',
+['Left atrium','Pulmonary veins','Pulmonary arteries','Lung capillaries'],[2,3,1,0],
+'Pulmonary arteries carry blood to the lungs. After gas exchange, pulmonary veins return it to the left atrium.')
+add('Select all','Experimental design','You are testing how light intensity affects photosynthesis in pondweed. Which variables should you keep constant? Select all that apply.',
+['Water temperature','Light intensity','Pondweed species','Dissolved carbon dioxide concentration','Oxygen produced per minute'],[0,2,3],
+'Light intensity is deliberately varied. Oxygen production is the measured outcome. Keep the other conditions consistent.')
+add('Numeric','Inheritance','Two parents have the genotype Bb. Out of 160 offspring, how many would you expect to have genotype Bb?',null,'80',
+'Two of the four equally likely outcomes are Bb. Half of 160 is 80.','offspring',genetics)
+add('Fill in the blanks','Plant transport','Name the plant tissue responsible for each transport function.',['Water and minerals from roots','Sugars from sources to sinks'],['xylem','phloem'],
+'Xylem carries water and dissolved minerals. Phloem distributes sugars to tissues that use or store them.')
+add('True or false','Evolution','On this tree, species B is more closely related to C than to D.',['True','False'],1,
+'B shares the same most recent common ancestor with both C and D.',null,tree)
+add('Data analysis','Enzymes','An enzyme was tested at four pH values. Which conclusion is supported by the measurements?', ['The enzyme works only at pH 7','The highest measured rate was at pH 7','The rate always rises as pH increases','The exact optimum must be pH 7.00'],1,
+'The fastest measured rate is 18 units per minute. The experiment did not test every pH value.',null,
+rect(38,29,324,40,'#c8ece5')+txt(108,55,'pH')+txt(260,55,'Rate (units/min)')+[4,6,7,9].map((x,k)=>txt(108,101+k*39,x)+txt(260,101+k*39,[2,11,18,5][k])+path('M38 '+(113+k*39)+'h324','#b7d4d2',1)).join(''))
+add('Matching','Biomolecules','Match each biological molecule to its building blocks or components.',
+['Amino acids','Nucleotides','Glycerol and fatty acids','Glucose units'],[1,3,0,2],
+'DNA is built from nucleotides, starch from glucose, and proteins from amino acids. A triglyceride contains glycerol and three fatty acids.',
+['DNA','Starch','Protein','Triglyceride'])
+const jump=el('jump')
+bank.forEach((x,k)=>jump.add(new Option((k+1)+' · '+x.type+' — '+x.topic,k)))
+let i=location.hash==='#short-answer'?13:location.hash==='#matching'?14:location.hash==='#select-all'?15:0,answers=[],shown=[]
+const clean=v=>String(v??'').trim().toLowerCase().replace(/[.]$/,'')
+function complete(k){
+ const a=answers[k],x=bank[k]
+ if(Array.isArray(x.key))return x.type==='Select all'?!!a?.length:x.key.every((_,j)=>clean(a?.[j])!=='')
+ return clean(a)!==''
+}
+function correct(k){
+ if(!complete(k))return false
+ const x=bank[k],a=answers[k]
+ if(x.type==='Numeric')return Number(a)===Number(x.key)
+ return Array.isArray(x.key)?a.length===x.key.length&&x.key.every((v,j)=>clean(a[j])===clean(v)):clean(a)===clean(x.key)
+}
+function keyText(x){
+ const {type,opts,key,rows}=x
+ if(type==='Matching')return key.map((v,j)=>(j+1)+'–'+letters[v]+'   '+rows[j]+' → '+opts[v]).join('\n')
+ if(type==='Ordering')return key.map(n=>opts[n]).join(' → ')
+ if(type==='Select all')return key.map(n=>opts[n]).join(', ')
+ if(Array.isArray(key))return key.map((v,j)=>type==='Fill in the blanks'?(j+1)+'. '+v:rows[j]+' — '+opts[v]).join('\n')
+ return opts?letters[key]+'. '+opts[key]:key+(rows?' '+rows:'')
+}
+function update(a){
+ document.querySelectorAll(".match .pair").forEach(l=>l.classList.remove("good","bad"))
+ answers[i]=a;shown[i]=false;el('check').disabled=!complete(i);el('feedback').replaceChildren();el('review').replaceChildren()
+}
+function feedback(reveal=false){
+ const x=bank[i],box=el('feedback')
+ box.replaceChildren()
+ if(!reveal&&!shown[i])return
+ if(x.type==='Matching'&&!reveal){
+  let n=0
+  document.querySelectorAll('.match .pair').forEach((l,j)=>{const ok=Number(answers[i][j])===x.key[j];n+=Number(ok);l.classList.add(ok?'good':'bad')})
+  box.append(document.createTextNode((n===x.key.length?'Correct. ':'')+n+' of '+x.key.length+' pairs correct\n'))
+ }
+ const strong=document.createElement('strong')
+ strong.textContent=(!reveal&&correct(i)&&x.type!=='Matching'?'Correct. ':'')+keyText(x)
+ box.append(strong,document.createTextNode('\n'+x.why))
+ if(!x.opts){
+ const copy=document.createElement('button');copy.id='copyKey';copy.textContent='Copy answer'
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(x.key);copy.textContent='✓ Copied'}catch{copy.textContent='Select the answer to copy'}}
+ box.appendChild(copy)
+ }
+}
+function draw(){
+const x=bank[i],{topic,title,fig,opts,key,why,type,rows}=x,a=answers[i],box=el('options')
+jump.value=i
+el('section').textContent=topic;el('count').textContent=(i+1)+' of '+bank.length
+document.querySelector('progress').max=bank.length;document.querySelector('progress').value=i+1
+document.querySelector('h1').textContent=title
+el('figure').hidden=!fig;document.querySelector('.grid').style.display=fig?'grid':'block'
+el('figure').innerHTML=fig?'<svg role="img" aria-label="'+topic+' diagram" viewBox="0 0 400 260"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#233e53"/></marker></defs>'+fig+'</svg>':''
+box.replaceChildren()
+box.classList.toggle('match',type==='Matching')
+if(type==='Matching'){
+ const bankEl=document.createElement('div');bankEl.className='bank'
+ bankEl.innerHTML='<strong>Answer bank · Use each letter once</strong>'+opts.map((s,k)=>'<div><b>'+letters[k]+'</b>'+s+'</div>').join('')
+ box.append(bankEl)
+}
+if(type==='Ordering'||rows instanceof Array){
+ const prompts=rows||opts.map((_,k)=>'Step '+(k+1))
+ prompts.forEach((s,k)=>{
+  const l=document.createElement('label');l.className='pair';l.textContent=type==='Matching'?(k+1)+'. '+s:s
+  const sel=document.createElement('select');sel.add(new Option(type==='Matching'?'—':'Choose…',''));opts.forEach((v,n)=>sel.add(new Option(type==='Matching'?letters[n]:v,n)));sel.value=a?.[k]??''
+  l.append(sel);box.append(l)
+  sel.onchange=()=>{
+   const fields=[...box.querySelectorAll('select')]
+   if(type==='Ordering'||type==='Matching')for(const f of fields)if(f!==sel&&sel.value&&f.value===sel.value)f.value=answers[i]?.[k]??''
+   update(fields.map(f=>f.value))
+  }
+ })
+}else if(!opts||type==='Fill in the blanks'){
+ const labels=opts||[type==='Numeric'?'Your answer ('+rows+')':'Your answer']
+ labels.forEach((s,k)=>{
+ const l=document.createElement('label');l.className='pair';l.textContent=s
+ const field=document.createElement('input');field.type=type==='Numeric'?'number':'text';field.autocomplete='off';field.id=opts?'blank'+k:'written';field.placeholder='Type or paste your answer';field.value=opts?a?.[k]??'':a??''
+ l.append(field);box.append(l)
+ field.oninput=()=>update(opts?[...box.querySelectorAll('input')].map(f=>f.value):field.value)
+ field.onkeydown=e=>{if(e.key==='Enter')el('check').click()}
+ })
+}else{
+ const multi=type==='Select all'
+ opts.forEach((s,k)=>{
+ const l=document.createElement('label'),f=document.createElement('input'),b=document.createElement('b')
+ f.type=multi?'checkbox':'radio';f.name='choice';f.value=k;f.checked=multi?!!a?.includes(k):a===k;b.textContent=letters[k]+'.'
+ l.append(f,b,document.createTextNode(s));box.append(l)
+ f.onchange=()=>update(multi?[...box.querySelectorAll(':checked')].map(z=>+z.value):k)
+ })
+}
+feedback();el('prev').disabled=!i;el('check').disabled=!complete(i);el('next').textContent=i===bank.length-1?'Review':'Next question';el('review').replaceChildren()
+}
+function go(k){i=k;draw();scrollTo(0,0)}
+jump.onchange=()=>go(+jump.value)
+el('reveal').onclick=()=>feedback(true)
+el('check').onclick=()=>{shown[i]=true;feedback()}
+el('prev').onclick=()=>go(i-1)
+el('next').onclick=()=>{if(i<bank.length-1){go(i+1);return}
+el('review').innerHTML='<h2>Score '+bank.filter((x,k)=>correct(k)).length+' / '+bank.length+'</h2><ol>'+bank.map((x,k)=>'<li><button data-k="'+k+'">'+x.topic+' · '+x.type+'</button>'+(!complete(k)?'Incomplete':correct(k)?'Correct':'Incorrect')+'</li>').join('')+'</ol><button id="reset">Start again</button>';el('review').scrollIntoView()}
+el('review').onclick=e=>{if(e.target.id==='reset'){answers=[];shown=[];go(0)}else if(e.target.dataset.k!=null)go(Number(e.target.dataset.k))}
+draw()
+</script></html>

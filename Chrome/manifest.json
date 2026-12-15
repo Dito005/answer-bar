@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "version": "1.2.0",
+  "minimum_chrome_version": "116",
+  "name": "Answer Bar Audio",
+  "description": "Analyze the nearest listening question with Answer Bar. Click only for the 12-second tab playback fallback.",
+  "permissions": [
+    "nativeMessaging",
+    "scripting",
+    "offscreen",
+    "tabCapture",
+    "activeTab",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "Answer Bar • Sample 12 seconds of this playing tab after a failed direct read"
+  }
+}
